@@ -64,7 +64,7 @@ export async function fetchPermits(
   let boroughFilter = '';
   if (boroughNames && boroughNames.size < ALL_BOROUGHS.length) {
     const boros = [...boroughNames].map(b => `%27${encodeURIComponent(b)}%27`).join(',');
-    boroughFilter = `%20AND%20borough%20IN(${boros})`;
+    boroughFilter = `%20AND%20upper(borough)%20IN(${boros})`;
   }
 
   const fetchWork = workTypeFilter !== '__SKIP_WORK__';
